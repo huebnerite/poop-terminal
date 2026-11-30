@@ -1,5 +1,3 @@
-from PIL import Image
-
 import socket, re
 
 IAC, WILL = 255, 251
@@ -53,7 +51,6 @@ def button_display(connection, Hover=None, Clicked=None):
     if Hover == None:
         connection.send(f"\x1b[38;2;251;255;0m".encode("utf-8"))
     else:
-        print("hi")
         connection.send(f"\x1b[38;2;255;0;0m".encode("utf-8"))
 
     if Clicked == True:
@@ -120,7 +117,6 @@ while True:
                         hover = False
             elif int(stripped_event) == 0:
                 if "m" in results[2]:
-                    print("fart")
                     button_display(connection, True)
                 elif int(results[1]) in range(50, 55) and int(stripped) in range(17, 20):
                     button_display(connection, Clicked=True)
